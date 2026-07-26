@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 – Wrong Turn</title>
+
+  <!-- ============================================================
+       THEME 4 – MAZE / LOST
+       Target:  signpost (SVG), "You took a wrong turn" message,
+                animated wandering character / arrow.
+       ============================================================ -->
+
+  <style>
+    /* ----- RESET ----- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e3a2e;      /* deep forest green */
+      color: #e8d5a3;           /* parchment / map colour */
+      padding: 1.5rem;
+    }
+
+    /* ----- CONTAINER ----- */
+    .container {
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      background: #2a4a3a;
+      border: 2px solid #5a7a5a;
+      padding: 2.5rem 2rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    /* ----- SIGNPOST SVG -----
+       We embed an inline SVG of a wooden signpost with arrows.
+       The signpost is static; the wandering character (CSS circle)
+       moves around it. */
+    .signpost {
+      width: 160px;
+      height: 160px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ----- ANIMATED WANDERING CHARACTER -----
+       A small "person" (a circle) that moves in a looping path
+       around the signpost using CSS keyframes.
+       We use absolute positioning inside a relative wrapper. */
+    .maze-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    /* The wanderer: a simple circle with two dot eyes */
+    .wanderer {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #f5c542;           /* gold/yellow character */
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      margin-top: -12px;
+      margin-left: -12px;
+      /* ===== WANDER ANIMATION =====
+         The character traces a rough square/diamond path around
+         the signpost, simulating someone lost and walking around. */
+      animation: wander 6s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    /* Little "eyes" on the wanderer using ::before and ::after */
+    .wanderer::before,
+    .wanderer::after {
+      content: '';
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #222;
+      border-radius: 50%;
+      top: 6px;
+    }
+    .wanderer::before { left: 5px; }
+    .wanderer::after  { right: 5px; }
+
+    /* KEYFRAMES: the character moves along a path.
+       We translate relative to its starting centre position.
+       The path: up-left → up-right → down-right → down-left → back. */
+    @keyframes wander {
+      0%   { transform: translate(0, 0); }
+      20%  { transform: translate(-60px, -50px); }  /* top-left */
+      40%  { transform: translate(60px, -40px); }   /* top-right */
+      60%  { transform: translate(70px, 50px); }    /* bottom-right */
+      80%  { transform: translate(-50px, 60px); }   /* bottom-left */
+      100% { transform: translate(0, 0); }          /* return */
+    }
+
+    /* ----- TRAIL / PATH (dotted line behind wanderer) -----
+       Another absolutely-positioned element that draws a
+       maze-like dotted trail using border. */
+    .trail {
+      position: absolute;
+      inset: -60px;
+      border: 2px dashed rgba(245, 197, 66, 0.15);
+      border-radius: 60% 40% 50% 50% / 50% 40% 60% 50%;
+      animation: trail-pulse 4s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes trail-pulse {
+      0%   { border-color: rgba(245, 197, 66, 0.1); transform: rotate(0deg); }
+      100% { border-color: rgba(245, 197, 66, 0.3); transform: rotate(15deg); }
+    }
+
+    /* ----- TEXT ----- */
+    .error-code {
+      font-size: clamp(3rem, 12vw, 5.5rem);
+      font-weight: 700;
+      color: #d4b87a;
+      letter-spacing: 0.04em;
+    }
+
+    .message {
+      font-size: 1.3rem;
+      margin: 0.3rem 0 0.2rem;
+    }
+
+    .sub-message {
+      font-size: 0.95rem;
+      color: #9ab89a;
+      margin-bottom: 2rem;
+    }
+
+    .btn-home {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1e3a2e;
+      background: #e8d5a3;
+      border: none;
+      border-radius: 40px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-home:hover {
+      background: #f5e6c5;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 2rem 1.2rem; }
+      .signpost { width: 120px; height: 120px; }
+      .wanderer { width: 20px; height: 20px; }
+      .wanderer::before,
+      .wanderer::after { width: 4px; height: 4px; top: 5px; }
+      .wanderer::before { left: 4px; }
+      .wanderer::after  { right: 4px; }
+      @keyframes wander {
+        0%   { transform: translate(0, 0); }
+        20%  { transform: translate(-40px, -35px); }
+        40%  { transform: translate(40px, -30px); }
+        60%  { transform: translate(45px, 35px); }
+        80%  { transform: translate(-35px, 40px); }
+        100% { transform: translate(0, 0); }
+      }
+      .trail { inset: -35px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ===== MAZE ILLUSTRATION =====
+         The .maze-wrapper holds the signpost SVG, the moving
+         wanderer (circle), and a dashed trail. -->
+    <div class="maze-wrapper">
+
+      <!-- Inline SVG: wooden signpost with arrows pointing different ways -->
+      <svg class="signpost" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Post -->
+        <rect x="56" y="20" width="8" height="80" fill="#6b4c3b" rx="2" />
+        <!-- Sign 1: "← Home" pointing left -->
+        <rect x="10" y="28" width="50" height="18" fill="#8b6c4b" rx="3" />
+        <text x="16" y="41" font-size="9" fill="#f5e6c5" font-family="system-ui">← Home</text>
+        <!-- Sign 2: "→ That way" pointing right -->
+        <rect x="60" y="52" width="58" height="18" fill="#8b6c4b" rx="3" />
+        <text x="64" y="65" font-size="8" fill="#f5e6c5" font-family="system-ui">→ That way</text>
+        <!-- Sign 3: "↑ Nope" pointing up -->
+        <rect x="40" y="10" width="40" height="18" fill="#7a5c3b" rx="3" />
+        <text x="46" y="23" font-size="8" fill="#f5e6c5" font-family="system-ui">↑ Nope</text>
+        <!-- Post base / ground -->
+        <ellipse cx="60" cy="100" rx="20" ry="5" fill="#3a2a1a" opacity="0.4" />
+      </svg>
+
+      <!-- The wandering character (CSS circle with eyes) -->
+      <div class="wanderer"></div>
+
+      <!-- Dashed trail that pulses -->
+      <div class="trail"></div>
+    </div>
+
+    <!-- 404 heading -->
+    <h1 class="error-code">404</h1>
+
+    <!-- Lost/maze message -->
+    <p class="message">You took a wrong turn &nbsp;🧭</p>
+    <p class="sub-message">Even the signposts are confused&hellip;</p>
+
+    <!-- Back to Home -->
+    <a href="index.html" class="btn-home">&larr; Find the way back</a>
+
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT (none needed — pure CSS animation!)
+       ============================================================ -->
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Gallery – Creative Error Pages</title>
+  <!-- ===== SHARED STYLES ===== -->
+  <!-- A minimal CSS reset + common utility classes used by all pages -->
+  <style>
+    /* ----- GLOBAL RESET -----
+       Removes default margin/padding so we have full control over layout. */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ----- GALLERY LAYOUT -----
+       A centered card grid that shows all 5 themes as preview links. */
+    .gallery {
+      max-width: 1100px;
+      width: 90%;
+      padding: 2rem 0;
+    }
+
+    .gallery h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gallery .subtitle {
+      text-align: center;
+      color: #999;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    /* ----- CARD STYLES ----- */
+    .card {
+      background: #1a1a2e;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;         /* whole card is a link */
+      color: inherit;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* On hover the card lifts up and glows slightly */
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(240, 147, 251, 0.25);
+    }
+
+    /* Preview area – shows a mini version of the theme */
+    .card-preview {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 800;
+      position: relative;
+    }
+
+    /* Each theme gets a unique background colour */
+    .preview-minimal      { background: #f5f5f5; color: #222; }
+    .preview-space        { background: linear-gradient(to bottom, #0b0b2b, #1a1a4e); color: #fff; }
+    .preview-glitch       { background: #111; color: #0f0; }
+    .preview-maze         { background: #1e3a2e; color: #e8d5a3; }
+    .preview-construction { background: #2a1a0a; color: #f5c542; }
+
+    .card-info {
+      padding: 1.2rem 1.4rem;
+    }
+
+    .card-info h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-info p {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #f093fb;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== GALLERY PAGE =====
+       This index page acts as a hub. Click any card to open that themed 404 page.
+       Each card shows a tiny preview so you can quickly see the style. -->
+  <main class="gallery">
+    <h1>🚦 404 Gallery</h1>
+    <p class="subtitle">A collection of 5 creative error pages — pick your favourite</p>
+
+    <div class="gallery-grid">
+
+      <!-- 1. Minimal / Clean -->
+      <a href="404-minimal.html" class="card">
+        <div class="card-preview preview-minimal">404</div>
+        <div class="card-info">
+          <h2>⚪ Minimal &amp; Clean</h2>
+          <p>Big 404, witty message, lots of white space</p>
+        </div>
+      </a>
+
+      <!-- 2. Space Theme -->
+      <a href="404-space.html" class="card">
+        <div class="card-preview preview-space">🚀 ✦</div>
+        <div class="card-info">
+          <h2>🌌 Lost in Space</h2>
+          <p>Floating astronaut, twinkling stars, cosmic vibes</p>
+        </div>
+      </a>
+
+      <!-- 3. Glitch / Broken Robot -->
+      <a href="404-glitch.html" class="card">
+        <div class="card-preview preview-glitch">G L I T C H</div>
+        <div class="card-info">
+          <h2>🤖 Glitch / Broken Robot</h2>
+          <p>Glitch text, neon green on dark, system malfunction</p>
+        </div>
+      </a>
+
+      <!-- 4. Maze / Lost -->
+      <a href="404-maze.html" class="card">
+        <div class="card-preview preview-maze">⬆️ ↪️ ➡️</div>
+        <div class="card-info">
+          <h2>🧭 You Took a Wrong Turn</h2>
+          <p>Maze paths, signpost, animated wandering character</p>
+        </div>
+      </a>
+
+      <!-- 5. Under Construction -->
+      <a href="404-construction.html" class="card">
+        <div class="card-preview preview-construction">🚧 ⚠️</div>
+        <div class="card-info">
+          <h2>🚧 Under Construction</h2>
+          <p>Caution stripes, hard hat, progress bar animation</p>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    Made with <span style="color:#f5576c;">&hearts;</span> &middot;
+    <a href="https://github.com/your-username/404-gallery" target="_blank">GitHub</a>
+  </footer>
+</body>
+</html>

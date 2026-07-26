@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 – Page Not Found</title>
+
+  <!-- ============================================================
+       THEME 1 – MINIMAL / CLEAN
+       Target:  large "404", witty message, single return button,
+                lots of white space.
+       ============================================================ -->
+
+  <style>
+    /* ----- RESET ----- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;           /* Flexbox centres everything */
+      align-items: center;     /* vertical centre */
+      justify-content: center; /* horizontal centre */
+      background: #f9f9f9;     /* soft off-white background */
+      color: #222;
+      padding: 1.5rem;
+    }
+
+    /* ----- CARD / CONTAINER -----
+       White card on light grey gives depth without clutter. */
+    .container {
+      text-align: center;      /* centre text inside the card */
+      max-width: 540px;
+      width: 100%;
+      background: #fff;
+      padding: 3.5rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+    }
+
+    /* ----- LARGE 404 -----
+       Thin weight + huge size = clean, airy feel. */
+    .error-code {
+      font-size: clamp(5rem, 20vw, 9rem);   /* responsive sizing */
+      font-weight: 200;                      /* thin, elegant */
+      letter-spacing: -0.04em;
+      color: #111;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ----- SUBTLE DIVIDER -----
+       A thin horizontal rule for visual separation. */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #ddd;
+      margin: 1rem auto 1.2rem;
+      border-radius: 4px;
+    }
+
+    /* ----- MESSAGE ----- */
+    .message {
+      font-size: 1.15rem;
+      color: #666;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    /* ----- CALL-TO-ACTION BUTTON -----
+       Simple, rounded, no frills. */
+    .btn-home {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fff;
+      background: #222;
+      border: none;
+      border-radius: 40px;
+      text-decoration: none;   /* remove underline from <a> */
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    /* Hover effect: lighter background + slight lift */
+    .btn-home:hover {
+      background: #444;
+      transform: translateY(-2px);
+    }
+
+    /* Active / click state */
+    .btn-home:active {
+      transform: translateY(0);
+    }
+
+    /* ----- RESPONSIVE -----
+       On small screens, reduce padding so content fits nicely. */
+    @media (max-width: 480px) {
+      .container {
+        padding: 2.2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== CONTAINER =====
+       All content is inside a centred white card.
+       The card itself is centred by the Flexbox on <body>. -->
+  <div class="container">
+
+    <!-- Big 404 number — uses CSS clamp() so it scales fluidly -->
+    <h1 class="error-code">404</h1>
+
+    <!-- Thin divider line -->
+    <div class="divider"></div>
+
+    <!-- Witty, friendly message -->
+    <p class="message">
+      Oops&hellip; this page went on a coffee break &#9749;
+    </p>
+
+    <!-- "Back to Home" link — styled as a button -->
+    <a href="index.html" class="btn-home">&larr; Go Home</a>
+
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT (none needed for this page — pure HTML + CSS!)
+       ============================================================ -->
+
+</body>
+</html>

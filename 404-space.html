@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 – Lost in Space</title>
+
+  <!-- ============================================================
+       THEME 2 – SPACE
+       Target:  floating astronaut/planet (CSS shapes + SVG),
+                "Lost in space" message,
+                twinkling star background (CSS animation).
+       ============================================================ -->
+
+  <style>
+    /* ----- RESET ----- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0b2b;           /* deep space blue */
+      color: #fff;
+      padding: 1.5rem;
+      /* The star field will be rendered behind everything via a
+         pseudo-element on the container – see .starfield below. */
+    }
+
+    /* ----- STAR FIELD (CSS-animated background) -----
+       We use a pseudo-element on .container to generate a
+       star-like dotted pattern and animate its position,
+       simulating twinkling. This avoids extra HTML elements. */
+    .starfield {
+      position: relative;
+      overflow: hidden;        /* keep stars inside the card */
+    }
+
+    .starfield::before {
+      content: '';
+      position: absolute;
+      inset: 0;                /* cover the whole card */
+      /* Radial gradients create "stars" of different sizes */
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, #ffd, transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, #aaf, transparent),
+        radial-gradient(1px 1px at 200px 50px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 180px, #ffd, transparent),
+        radial-gradient(1px 1px at 80px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 350px 90px, #aaf, transparent),
+        radial-gradient(1px 1px at 450px 220px, #fff, transparent),
+        radial-gradient(2px 2px at 250px 260px, #ffd, transparent),
+        radial-gradient(1px 1px at 500px 100px, #fff, transparent),
+        radial-gradient(2px 2px at 550px 300px, #aaf, transparent),
+        radial-gradient(1px 1px at 380px 320px, #fff, transparent),
+        radial-gradient(2px 2px at 600px 150px, #ffd, transparent),
+        radial-gradient(1px 1px at 130px 350px, #fff, transparent);
+      background-size: 650px 400px;  /* tile to cover whole area */
+      pointer-events: none;          /* clicks pass through */
+      /* ===== TWINKLE ANIMATION =====
+         We slowly shift the background position. Combined with
+         opacity, this makes stars appear to twinkle. */
+      animation: twinkle 4s ease-in-out infinite alternate;
+      opacity: 0.6;
+    }
+
+    /* KEYFRAMES: move the background pattern, changing opacity */
+    @keyframes twinkle {
+      0%   { opacity: 0.4; background-position: 0 0; }
+      50%  { opacity: 0.8; background-position: 15px 10px; }
+      100% { opacity: 0.5; background-position: -10px 20px; }
+    }
+
+    /* ----- CARD CONTAINER ----- */
+    .container {
+      position: relative;       /* needed so ::before positions relative to this */
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      background: rgba(15, 15, 55, 0.7);
+      backdrop-filter: blur(3px);  /* slight glass effect */
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 3rem 2.5rem;
+      border-radius: 32px;
+      z-index: 1;              /* ensure content sits above stars */
+    }
+
+    /* ----- ASTRONAUT ILLUSTRATION (pure CSS + SVG) -----
+       We embed a small inline SVG of an astronaut / planet.
+       The SVG itself is added via an <img> tag with a data URI.
+       A "floating" CSS animation makes it bob up and down. */
+
+    /* Floating animation: translateY bounces the illustration */
+    .float-animation {
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    .astronaut-svg {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 1rem;
+    }
+
+    /* ----- TEXT STYLES ----- */
+    .error-code {
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #b7b7ff;
+    }
+
+    .message {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin: 0.8rem 0 2rem;
+    }
+
+    .btn-home {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0b0b2b;
+      background: #b7b7ff;
+      border: none;
+      border-radius: 40px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-home:hover {
+      background: #d0d0ff;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 2rem 1.5rem; }
+      .astronaut-svg { width: 80px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== STARFIELD CONTAINER =====
+       The .starfield class triggers the CSS-only starry background.
+       The ::before pseudo-element draws the stars. -->
+  <div class="container starfield">
+
+    <!-- Floating astronaut illustration (inline SVG data URI) -->
+    <div class="float-animation">
+      <!--
+        The <img> below uses a Base64-encoded inline SVG of an
+        astronaut floating in space. It's wrapped in .float-animation
+        so it bobs up and down continuously.
+      -->
+      <img class="astronaut-svg"
+           src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23333'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23444'/%3E%3Ccircle cx='50' cy='42' r='18' fill='%23ddd'/%3E%3Ccircle cx='50' cy='42' r='14' fill='%23fff'/%3E%3Ccircle cx='44' cy='38' r='2.5' fill='%23222'/%3E%3Ccircle cx='56' cy='38' r='2.5' fill='%23222'/%3E%3Cpath d='M46 48 Q50 54 54 48' stroke='%23222' stroke-width='2' fill='none'/%3E%3Crect x='32' y='50' width='8' height='22' rx='4' fill='%23555'/%3E%3Crect x='60' y='50' width='8' height='22' rx='4' fill='%23555'/%3E%3Crect x='35' y='68' width='30' height='6' rx='3' fill='%23666'/%3E%3C/svg%3E"
+           alt="Floating astronaut" />
+    </div>
+
+    <!-- 404 heading -->
+    <h1 class="error-code">404</h1>
+
+    <!-- Lost-in-space message -->
+    <p class="message">Lost in space &mdash; this page drifted off &nbsp;🌌</p>
+
+    <!-- Back to Home -->
+    <a href="index.html" class="btn-home">&larr; Back to Earth</a>
+
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       None required — the starfield and floating animation are
+       fully implemented in CSS.
+       ============================================================ -->
+
+</body>
+</html>

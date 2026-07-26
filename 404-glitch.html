@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 – System Malfunction</title>
+
+  <!-- ============================================================
+       THEME 3 – BROKEN ROBOT / GLITCH
+       Target:  glitch text animation on "404",
+                dark background, neon accent colour,
+                "System malfunction" message.
+       ============================================================ -->
+
+  <style>
+    /* ----- RESET ----- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', Courier, monospace;  /* monospace = techy feel */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0a;       /* pitch-black background */
+      color: #0f0;               /* neon green as default text */
+      padding: 1.5rem;
+    }
+
+    /* ----- CONTAINER ----- */
+    .container {
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      background: #111;
+      border: 1px solid #0f03;    /* faint green border */
+      padding: 3rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 40px rgba(0,255,0,0.05);
+    }
+
+    /* ----- ROBOT / BROKEN ICON (CSS-only) -----
+       A small CSS-drawn robot head made with borders & shapes.
+       We apply a subtle shake animation to simulate a "broken" bot. */
+    .robot-icon {
+      font-size: 4rem;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+      /* ===== SHAKE ANIMATION =====
+         Quick horizontal shifts + jitter to feel "malfunctioning". */
+      animation: shake 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%      { transform: translateX(-4px) rotate(-2deg); }
+      20%      { transform: translateX(4px) rotate(2deg); }
+      30%      { transform: translateX(-3px); }
+      40%      { transform: translateX(3px); }
+      50%      { transform: translateX(-1px); }
+      60%      { transform: translateX(1px); }
+      70%      { transform: translateX(-2px); }
+      80%      { transform: translateX(2px); }
+    }
+
+    /* ============================================================
+       GLITCH TEXT EFFECT on the "404"
+       We use CSS pseudo-elements to create displaced copies of
+       the text, simulating a corrupted screen display.
+       ============================================================ */
+    .glitch {
+      position: relative;
+      font-size: clamp(4.5rem, 16vw, 8rem);
+      font-weight: 800;
+      color: #0f0;                /* neon green base */
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      /* Glitch animation runs the keyframes below */
+      animation: glitch-skew 3s infinite step-end;
+    }
+
+    /* The 3 layers: base text, ::before (red offset), ::after (blue offset) */
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);   /* grabs the value of data-text="404" */
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Red channel — offset left */
+    .glitch::before {
+      color: #f00;
+      z-index: -1;
+      animation: glitch-offset 2s infinite linear alternate-reverse;
+    }
+
+    /* Blue channel — offset right */
+    .glitch::after {
+      color: #00f;
+      z-index: -2;
+      animation: glitch-offset 3s infinite linear alternate;
+    }
+
+    /* KEYFRAMES: shift the pseudo-elements randomly for the glitch */
+    @keyframes glitch-offset {
+      0%   { transform: translate(0); }
+      20%  { transform: translate(-3px, 2px); }
+      40%  { transform: translate(3px, -1px); }
+      60%  { transform: translate(-2px, -3px); }
+      80%  { transform: translate(2px, 1px); }
+      100% { transform: translate(-1px, -2px); }
+    }
+
+    /* Subtle skew on the whole element */
+    @keyframes glitch-skew {
+      0%   { transform: skew(0deg); }
+      10%  { transform: skew(1deg); }
+      20%  { transform: skew(0deg); }
+      90%  { transform: skew(0deg); }
+      95%  { transform: skew(-1deg); }
+      100% { transform: skew(0deg); }
+    }
+
+    /* ----- MESSAGE ----- */
+    .message {
+      font-size: 1.15rem;
+      color: #aaa;
+      margin-bottom: 0.4rem;
+    }
+
+    .error-detail {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* ----- TERMINAL-STYLE CURSOR BLINK -----
+       A tiny cursor that blinks after the error detail line. */
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: #0f0;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0; }
+    }
+
+    /* ----- BUTTON ----- */
+    .btn-home {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0a0a0a;
+      background: #0f0;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-home:hover {
+      background: #0c0;
+      box-shadow: 0 0 20px #0f0;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 2rem 1.2rem; }
+      .robot-icon { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Robot icon — UTF emoji, shaken by CSS -->
+    <div class="robot-icon">🤖</div>
+
+    <!-- ===== GLITCH TEXT =====
+         The <h1> has a data-text attribute (same value as inner text)
+         which the ::before/::after pseudo-elements read via
+         attr(data-text) to create the colour-offset layers. -->
+    <h1 class="glitch" data-text="404">404</h1>
+
+    <p class="message">⚠️ SYSTEM MALFUNCTION</p>
+    <p class="error-detail">
+      Error: page not found in memory bank
+      <span class="cursor"></span>
+    </p>
+
+    <!-- Back to Home button -->
+    <a href="index.html" class="btn-home">[ reboot ]</a>
+
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT (optional – a tiny script adds random glitch
+       bursts for extra flair. Not required — the CSS does most work.)
+       ============================================================ -->
+  <script>
+    /* ===== RANDOM GLITCH BURST =====
+       Every 4 seconds, we briefly add a CSS filter to the .glitch
+       element (invert colors) to simulate a screen corruption spike.
+       This is vanilla JS – no libraries needed. */
+    (function() {
+      'use strict';
+
+      const glitchEl = document.querySelector('.glitch');
+      if (!glitchEl) return;
+
+      setInterval(() => {
+        // Apply a CSS filter that inverts colours + adds hue rotation
+        glitchEl.style.filter = 'invert(1) hue-rotate(90deg)';
+        glitchEl.style.transition = 'none';
+
+        // Remove the effect after 120 ms
+        setTimeout(() => {
+          glitchEl.style.filter = 'none';
+          glitchEl.style.transition = 'filter 0.3s ease';
+        }, 120);
+      }, 4000);
+    })();
+  </script>
+
+</body>
+</html>
